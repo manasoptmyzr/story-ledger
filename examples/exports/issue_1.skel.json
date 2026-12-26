@@ -1,0 +1,276 @@
+{
+  "skel_version": "2.10",
+  "metadata": {
+    "story_id": "ebf0ba7b-db07-5baa-a4d0-97757124633f",
+    "title": "The Blue Splice",
+    "lifecycle": "draft",
+    "series": {
+      "series_id": "low-water-print",
+      "series_title": "Low Water",
+      "season": 1,
+      "episode": 1
+    },
+    "extensions": {
+      "x-story-ledger": {
+        "id": "issue_1",
+        "medium": "comic",
+        "from": "arrival",
+        "through": "arrival",
+        "version": "0.2",
+        "series": "low-water",
+        "sources": {
+          "glass": "arrival/1",
+          "blue": "arrival/1",
+          "name": "arrival/1",
+          "ink": "arrival/2"
+        },
+        "events": {
+          "glass": "watch",
+          "blue": "returning",
+          "name": "returning",
+          "ink": "register"
+        },
+        "style": "North Atlantic coast, 1890s. Charcoal shadows, low winter light, cobalt accents. Keep the ship indistinct.",
+        "profile": "print",
+        "delivery": {
+          "medium": "comic",
+          "aspect": "7:10",
+          "rating": "General",
+          "distribution": "Collected issues",
+          "direction": "Two panels per page. Hold the reveal across a page turn.",
+          "blocked_tags": [],
+          "max_pages": 2
+        },
+        "identities": {
+          "mara": {
+            "assets": [],
+            "mannerisms": "Squints before speaking."
+          },
+          "sol": {
+            "assets": [],
+            "mannerisms": "Uses two fingers to adjust his spectacles."
+          }
+        },
+        "looks": {}
+      },
+      "x-comic": {
+        "version": "0.1",
+        "style": "North Atlantic coast, 1890s. Charcoal shadows, low winter light, cobalt accents. Keep the ship indistinct. Two panels per page. Hold the reveal across a page turn.",
+        "assets": {},
+        "pages": [
+          {
+            "id": "page_glass",
+            "panels": [
+              {
+                "id": "panel_glass",
+                "shot_refs": [
+                  "glass"
+                ],
+                "focus": "Mara leans against the wet lantern glass.",
+                "rect_pct": [
+                  3,
+                  3,
+                  94,
+                  46
+                ],
+                "balloons": []
+              },
+              {
+                "id": "panel_blue",
+                "shot_refs": [
+                  "blue"
+                ],
+                "focus": "Beyond the glass, blue thread on the rigging appears in a break in the fog.",
+                "rect_pct": [
+                  3,
+                  51,
+                  94,
+                  46
+                ],
+                "balloons": []
+              }
+            ]
+          },
+          {
+            "id": "page_name",
+            "panels": [
+              {
+                "id": "panel_name",
+                "shot_refs": [
+                  "name"
+                ],
+                "focus": "Mara breathes a name against the glass.",
+                "rect_pct": [
+                  3,
+                  3,
+                  94,
+                  46
+                ],
+                "balloons": [
+                  {
+                    "shot_ref": "name",
+                    "line": 0,
+                    "anchor_pct": [
+                      48,
+                      20
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "panel_ink",
+                "shot_refs": [
+                  "ink"
+                ],
+                "focus": "Sol enters Kestrel under Vessels Lost.",
+                "rect_pct": [
+                  3,
+                  51,
+                  94,
+                  46
+                ],
+                "balloons": []
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "characters": [
+    {
+      "name": "Mara",
+      "identity_lock": "Adult lighthouse keeper, dark curls cropped at the jaw, narrow scar in left eyebrow.",
+      "default_wardrobe": "Ochre oilskin and black gloves.",
+      "voice": {
+        "description": "Quiet, clipped vowels."
+      },
+      "id": "mara"
+    },
+    {
+      "name": "Sol",
+      "identity_lock": "Adult registrar, shaved head, round wire spectacles, dark beard.",
+      "default_wardrobe": "Blue wool coat with a patched right elbow.",
+      "voice": {
+        "description": "Soft baritone, counts under his breath."
+      },
+      "id": "sol"
+    }
+  ],
+  "props": [
+    {
+      "id": "splice",
+      "name": "Splice",
+      "description": "Cobalt thread binding the Kestrel’s patched rigging."
+    },
+    {
+      "id": "register",
+      "name": "Register",
+      "description": "Wide clothbound book with green marbled endpapers."
+    }
+  ],
+  "shots": [
+    {
+      "id": "glass",
+      "scene_id": "scene_glass",
+      "action": "Mara leans against the wet lantern glass.",
+      "duration": 3.0,
+      "character_refs": [
+        "mara"
+      ],
+      "prop_refs": [],
+      "v_setup": {
+        "size": "ws",
+        "angle": "eye"
+      }
+    },
+    {
+      "id": "blue",
+      "scene_id": "scene_glass",
+      "action": "Beyond the glass, blue thread on the rigging appears in a break in the fog.",
+      "duration": 2.2,
+      "character_refs": [],
+      "prop_refs": [
+        "splice"
+      ],
+      "v_setup": {
+        "size": "ins",
+        "angle": "eye"
+      }
+    },
+    {
+      "id": "name",
+      "scene_id": "scene_glass",
+      "action": "Mara breathes a name against the glass.",
+      "duration": 1.8,
+      "character_refs": [
+        "mara"
+      ],
+      "prop_refs": [],
+      "v_setup": {
+        "size": "cu",
+        "angle": "eye"
+      },
+      "dialogue": {
+        "character_ref": "mara",
+        "text": "Kestrel."
+      }
+    },
+    {
+      "id": "ink",
+      "scene_id": "scene_ink",
+      "action": "Sol enters Kestrel under Vessels Lost.",
+      "duration": 4.0,
+      "character_refs": [
+        "sol"
+      ],
+      "prop_refs": [
+        "register"
+      ],
+      "v_setup": {
+        "size": "ms",
+        "angle": "eye"
+      }
+    }
+  ],
+  "scenes": [
+    {
+      "id": "scene_glass",
+      "act_id": "main",
+      "loc": {
+        "name": "Lantern room",
+        "type": "INT",
+        "tod": "DUSK"
+      },
+      "header": "INT. Lantern room - DUSK",
+      "shot_refs": [
+        "glass",
+        "blue",
+        "name"
+      ]
+    },
+    {
+      "id": "scene_ink",
+      "act_id": "main",
+      "loc": {
+        "name": "Office",
+        "type": "INT",
+        "tod": "DUSK"
+      },
+      "header": "INT. Office - DUSK",
+      "shot_refs": [
+        "ink"
+      ]
+    }
+  ],
+  "acts": [
+    {
+      "id": "main",
+      "title": "The Blue Splice",
+      "scene_refs": [
+        "scene_glass",
+        "scene_ink"
+      ]
+    }
+  ]
+}

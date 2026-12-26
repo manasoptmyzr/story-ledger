@@ -1,0 +1,544 @@
+{
+  "version": "0.2",
+  "title": "Low Water",
+  "premise": "Two siblings keep the last light on a coast where every returning ship must ring the harbour bell.",
+  "style": "Close third person. Measure time by tides. Let sounds reach the characters before their sources become visible.",
+  "cast": {
+    "mara": "Keeper of the upper light. Recognizes ships by repairs to their rigging.",
+    "sol": "Her brother. Keeps the harbour register and trusts its entries more than his eyes."
+  },
+  "chapters": [
+    {
+      "id": "arrival",
+      "title": "The Blue Splice",
+      "time": "Evening, ebb tide",
+      "summary": "Mara sees the Kestrel offshore. Downstairs Sol signs the loss register.",
+      "scenes": [
+        {
+          "pov": "mara",
+          "place": "Lantern room",
+          "beat": "Through a break in the fog Mara recognizes a blue splice.",
+          "source": "Chapter 1, opening",
+          "events": [
+            "watch",
+            "returning"
+          ]
+        },
+        {
+          "pov": "sol",
+          "place": "Office",
+          "beat": "Sol copies the wreck report into the register.",
+          "events": [
+            "register"
+          ]
+        }
+      ],
+      "state": {
+        "mara": "Certain she saw the Kestrel. Has told nobody.",
+        "sol": "Believes the Kestrel sank. Has signed the report."
+      },
+      "facts": {
+        "ship": "The Kestrel is afloat beyond the reef.",
+        "bell": "The harbour bell rope was cut before dusk. Who cut it is unknown."
+      },
+      "focus": [
+        "ship",
+        "bell"
+      ],
+      "review": "Sol has no line of sight to the reef."
+    },
+    {
+      "id": "signal",
+      "title": "One Stroke",
+      "time": "The same evening, low water",
+      "summary": "Sol hears one stroke and finds both ends of the rope on the floor.",
+      "scenes": [
+        {
+          "pov": "sol",
+          "place": "Bell tower",
+          "beat": "Sol wraps both pieces of rope in his coat.",
+          "events": [
+            "stroke",
+            "severed",
+            "conceal"
+          ]
+        }
+      ],
+      "state": {
+        "sol": "Heard the bell and suspects the register is wrong. Has no proof the ship survived."
+      },
+      "facts": {
+        "bell": "The bell sounded once despite the cut. Sol has both ends of the rope. Cause unknown."
+      },
+      "focus": [
+        "bell"
+      ]
+    }
+  ],
+  "ideas": [
+    "A diver might recognize the knot."
+  ],
+  "extensions": {
+    "x-series": {
+      "version": "0.2",
+      "id": "low-water",
+      "style": "North Atlantic coast, 1890s. Charcoal shadows, low winter light, cobalt accents. Keep the ship indistinct.",
+      "props": [
+        {
+          "id": "splice",
+          "name": "Splice",
+          "description": "Cobalt thread binding the Kestrel’s patched rigging."
+        },
+        {
+          "id": "register",
+          "name": "Register",
+          "description": "Wide clothbound book with green marbled endpapers."
+        },
+        {
+          "id": "rope",
+          "name": "Rope",
+          "description": "Tarred hemp with a fresh diagonal cut."
+        }
+      ],
+      "shots": [
+        {
+          "id": "glass",
+          "ms": 3000,
+          "size": "ws",
+          "cast": [
+            "mara"
+          ],
+          "props": [],
+          "action": "Mara leans against the wet lantern glass.",
+          "motion": "Follow the sweep of light to the window.",
+          "ambience": "Wind, slow gears.",
+          "where": "INT",
+          "when": "DUSK",
+          "event": "watch",
+          "reveals": [
+            "watch"
+          ]
+        },
+        {
+          "id": "blue",
+          "ms": 2200,
+          "size": "ins",
+          "cast": [],
+          "props": [
+            "splice"
+          ],
+          "action": "Beyond the glass, blue thread on the rigging appears in a break in the fog.",
+          "motion": "Hold as the mist closes.",
+          "ambience": "A loose halyard taps.",
+          "where": "INT",
+          "when": "DUSK",
+          "event": "returning",
+          "reveals": [],
+          "tags": [
+            "ship_reveal"
+          ]
+        },
+        {
+          "id": "name",
+          "ms": 1800,
+          "size": "cu",
+          "cast": [
+            "mara"
+          ],
+          "props": [],
+          "action": "Mara breathes a name against the glass.",
+          "motion": "Focus shifts to her reflection.",
+          "ambience": "Gears.",
+          "where": "INT",
+          "when": "DUSK",
+          "dialogue": {
+            "character_ref": "mara",
+            "text": "Kestrel."
+          },
+          "event": "returning",
+          "reveals": [
+            "returning"
+          ],
+          "tags": [
+            "ship_reveal"
+          ]
+        },
+        {
+          "id": "ink",
+          "ms": 4000,
+          "size": "ms",
+          "cast": [
+            "sol"
+          ],
+          "props": [
+            "register"
+          ],
+          "action": "Sol enters Kestrel under Vessels Lost.",
+          "motion": "Tilt from the pen to Sol.",
+          "ambience": "Nib scratches.",
+          "where": "INT",
+          "when": "DUSK",
+          "event": "register",
+          "reveals": [
+            "register"
+          ]
+        },
+        {
+          "id": "blot",
+          "ms": 2000,
+          "size": "ins",
+          "cast": [],
+          "props": [
+            "register"
+          ],
+          "action": "Ink pools in the last letter.",
+          "motion": "Locked frame.",
+          "ambience": "Paper rustles.",
+          "where": "INT",
+          "when": "DUSK",
+          "event": "register",
+          "reveals": [],
+          "requires": [
+            "register"
+          ]
+        },
+        {
+          "id": "stroke",
+          "ms": 3500,
+          "size": "ws",
+          "cast": [
+            "sol"
+          ],
+          "props": [],
+          "action": "Sol looks up into the bell tower. The bell is still.",
+          "motion": "Rise slowly behind him.",
+          "ambience": "One bell stroke decays.",
+          "where": "INT",
+          "when": "DUSK",
+          "event": "stroke",
+          "reveals": [
+            "stroke"
+          ],
+          "looks": {
+            "sol": "wet"
+          }
+        },
+        {
+          "id": "ends",
+          "ms": 2500,
+          "size": "ins",
+          "cast": [],
+          "props": [
+            "rope"
+          ],
+          "action": "Both cut ends lie in a puddle beneath the bell.",
+          "motion": "Push in along the boards.",
+          "ambience": "Water drips.",
+          "where": "INT",
+          "when": "DUSK",
+          "event": "severed",
+          "reveals": [
+            "severed"
+          ]
+        },
+        {
+          "id": "match",
+          "ms": 3000,
+          "size": "ms",
+          "cast": [
+            "sol"
+          ],
+          "props": [
+            "rope"
+          ],
+          "action": "Sol fits the ends together.",
+          "motion": "Hold on his hands.",
+          "ambience": "Rain on slate.",
+          "where": "INT",
+          "when": "DUSK",
+          "event": "severed",
+          "reveals": [],
+          "requires": [
+            "severed"
+          ],
+          "looks": {
+            "sol": "wet"
+          }
+        },
+        {
+          "id": "coat",
+          "ms": 4000,
+          "size": "cu",
+          "cast": [
+            "sol"
+          ],
+          "props": [
+            "rope"
+          ],
+          "action": "Sol hides both ends inside his coat.",
+          "motion": "Ease back as he turns away.",
+          "ambience": "Wool brushing hemp.",
+          "where": "INT",
+          "when": "DUSK",
+          "event": "conceal",
+          "reveals": [
+            "conceal"
+          ],
+          "requires": [
+            "severed"
+          ],
+          "looks": {
+            "sol": "wet"
+          }
+        },
+        {
+          "id": "bell_vertical",
+          "ms": 3500,
+          "size": "cu",
+          "cast": [
+            "sol"
+          ],
+          "props": [],
+          "action": "Sol looks up. The still bell fills the space above his head.",
+          "motion": "Rise slowly behind him.",
+          "ambience": "One bell stroke decays.",
+          "where": "INT",
+          "when": "DUSK",
+          "event": "stroke",
+          "reveals": [
+            "stroke"
+          ],
+          "looks": {
+            "sol": "wet"
+          },
+          "caption": "ONE STROKE"
+        },
+        {
+          "id": "rope_vertical",
+          "ms": 2500,
+          "size": "ins",
+          "cast": [],
+          "props": [
+            "rope"
+          ],
+          "action": "Both cut ends lie in a puddle beneath the bell.",
+          "motion": "Tilt down the empty shaft to both cut ends.",
+          "ambience": "Water drips.",
+          "where": "INT",
+          "when": "DUSK",
+          "event": "severed",
+          "reveals": [
+            "severed"
+          ],
+          "caption": "WHO RANG IT?"
+        },
+        {
+          "id": "ink_vertical",
+          "ms": 4000,
+          "size": "ins",
+          "cast": [
+            "sol"
+          ],
+          "props": [
+            "register"
+          ],
+          "action": "Sol enters Kestrel under Vessels Lost.",
+          "motion": "Track the nib down the narrow column.",
+          "ambience": "Nib scratches.",
+          "where": "INT",
+          "when": "DUSK",
+          "event": "register",
+          "reveals": [
+            "register"
+          ],
+          "caption": "VESSELS LOST"
+        }
+      ],
+      "cuts": [
+        {
+          "id": "issue_1",
+          "profile": "print",
+          "season": 1,
+          "episode": 1,
+          "title": "The Blue Splice",
+          "shots": [
+            "glass",
+            "blue",
+            "name",
+            "ink"
+          ],
+          "allow": [
+            "watch",
+            "returning",
+            "register"
+          ],
+          "panels_per_page": 2
+        },
+        {
+          "id": "issue_2",
+          "profile": "print",
+          "season": 1,
+          "episode": 2,
+          "title": "One Stroke",
+          "shots": [
+            "stroke",
+            "ends",
+            "coat"
+          ],
+          "allow": [
+            "stroke",
+            "severed",
+            "conceal"
+          ],
+          "panels_per_page": 2
+        },
+        {
+          "id": "episode_1",
+          "profile": "wide",
+          "season": 1,
+          "episode": 1,
+          "title": "The Wreck Report",
+          "shots": [
+            "glass",
+            "ink",
+            "blot"
+          ],
+          "allow": [
+            "watch",
+            "register"
+          ]
+        },
+        {
+          "id": "episode_2",
+          "profile": "wide",
+          "season": 1,
+          "episode": 2,
+          "title": "The Cut",
+          "shots": [
+            "stroke",
+            "ends",
+            "match",
+            "coat",
+            "blue",
+            "name"
+          ],
+          "allow": [
+            "stroke",
+            "severed",
+            "conceal",
+            "returning"
+          ]
+        },
+        {
+          "id": "reel_1",
+          "profile": "reels",
+          "season": 1,
+          "episode": 1,
+          "title": "Who Rang It?",
+          "shots": [
+            "bell_vertical",
+            "rope_vertical"
+          ],
+          "allow": [
+            "stroke",
+            "severed"
+          ],
+          "standalone": true
+        },
+        {
+          "id": "short_1",
+          "profile": "shorts",
+          "season": 1,
+          "episode": 1,
+          "title": "Vessels Lost",
+          "shots": [
+            "ink_vertical",
+            "bell_vertical",
+            "rope_vertical"
+          ],
+          "allow": [
+            "register",
+            "stroke",
+            "severed"
+          ],
+          "standalone": true
+        }
+      ],
+      "profiles": {
+        "print": {
+          "medium": "comic",
+          "aspect": "7:10",
+          "rating": "General",
+          "distribution": "Collected issues",
+          "direction": "Two panels per page. Hold the reveal across a page turn.",
+          "blocked_tags": [],
+          "max_pages": 2
+        },
+        "wide": {
+          "medium": "video",
+          "aspect": "16:9",
+          "rating": "General",
+          "distribution": "Episodic screening",
+          "direction": "Keep the mast out of frame until the second episode.",
+          "blocked_tags": [],
+          "max_ms": 24000
+        },
+        "reels": {
+          "medium": "short",
+          "aspect": "9:16",
+          "rating": "General",
+          "distribution": "Reels",
+          "direction": "Center the bell and leave the lower quarter clear for captions.",
+          "blocked_tags": [
+            "ship_reveal"
+          ],
+          "max_ms": 15000
+        },
+        "shorts": {
+          "medium": "short",
+          "aspect": "9:16",
+          "rating": "General",
+          "distribution": "Shorts",
+          "direction": "Start on the register. Match the ink stroke to the bell stroke.",
+          "blocked_tags": [
+            "ship_reveal"
+          ],
+          "max_ms": 15000
+        }
+      }
+    }
+  },
+  "events": {
+    "watch": "Mara watches the water from the lantern room.",
+    "returning": "Mara recognizes the Kestrel afloat beyond the reef.",
+    "register": "Sol records the Kestrel as lost.",
+    "stroke": "Sol hears one stroke of the harbour bell.",
+    "severed": "The rope lies in two pieces beneath the bell.",
+    "conceal": "Sol hides the rope in his coat."
+  },
+  "identities": {
+    "mara": {
+      "name": "Mara",
+      "identity_lock": "Adult lighthouse keeper, dark curls cropped at the jaw, narrow scar in left eyebrow.",
+      "default_wardrobe": "Ochre oilskin and black gloves.",
+      "voice": {
+        "description": "Quiet, clipped vowels."
+      },
+      "assets": [],
+      "mannerisms": "Squints before speaking."
+    },
+    "sol": {
+      "name": "Sol",
+      "identity_lock": "Adult registrar, shaved head, round wire spectacles, dark beard.",
+      "default_wardrobe": "Blue wool coat with a patched right elbow.",
+      "voice": {
+        "description": "Soft baritone, counts under his breath."
+      },
+      "assets": [],
+      "mannerisms": "Uses two fingers to adjust his spectacles.",
+      "looks": {
+        "wet": "Same blue coat, rain darkening the patched right elbow."
+      }
+    }
+  }
+}

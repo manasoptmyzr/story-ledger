@@ -1,0 +1,169 @@
+"""Story Ledger 0.2. Standard library only."""
+import argparse
+import json
+import re
+from pathlib import Path
+
+SCHEMA = json.loads(Path(__file__).with_name("schema.json").read_text(encoding="utf8"))
+
+
+def unique(pairs):
+    out = {}
+    for k, v in pairs:
+        if k in out:
+            raise ValueError(f"Duplicate key {k}")
+        out[k] = v
+    return out
+
+
+def invalid(value):
+    raise ValueError(f"Invalid JSON constant {value}")
+
+
+def shape(value, rule, path="$"):
+    """Only the keywords used by the bundled schema are implemented."""
+    if "$ref" in rule:
+        rule = SCHEMA["$defs"][rule["$ref"].split("/")[-1]]
+    if "enum" in rule and value not in rule["enum"]:
+        raise ValueError(f"Unexpected value at {path}")
+    if "const" in rule and value != rule["const"]:
+        raise ValueError(f"{path} must be {rule['const']}")
+    if "type" not in rule:
+        return
+    kind = rule["type"]
+    if value is None and "null" in kind:
+        return
+    if isinstance(kind, list):
+        kind = kind[0]
+    if kind in ("integer", "boolean"):
+        if type(value) is not (int if kind == "integer" else bool):
+            raise ValueError(f"Wrong type at {path}")
+        if kind == "integer" and not rule.get("minimum",value) <= value <= rule.get("maximum",value):
+            raise ValueError(f"Out of range at {path}")
+        return
+    if not isinstance(value, {"array": list, "object": dict, "string": str}[kind]):
+        raise ValueError(f"{path} must be {kind}")
+    if kind == "string":
+        if len(value) < rule.get("minLength", 0) or (
+            "pattern" in rule and not re.fullmatch(rule["pattern"], value)
+        ):
+            raise ValueError(f"Invalid string at {path}")
+    if kind == "array":
+        if len(value) < rule.get("minItems", 0):
+            raise ValueError(f"{path} is too short")
+        for i, item in enumerate(value):
+            shape(item, rule["items"], f"{path}[{i}]")
+        if rule.get("uniqueItems") and len(set(value)) != len(value):
+            raise ValueError(f"Duplicate at {path}")
+    if kind == "object":
+        for key in rule.get("required", []):
+            if key not in value:
+                raise ValueError(f"Missing {path}.{key}")
+        for key, item in value.items():
+            if "propertyNames" in rule:
+                shape(key, rule["propertyNames"], f"{path} key {key!r}")
+            sub = rule.get("properties", {}).get(key, rule.get("additionalProperties", {}))
+            if sub is False:
+                raise ValueError(f"Unknown field {path}.{key}")
+            if sub is True:
+                continue
+            shape(item, sub, f"{path}.{key}")
+
+
+def check(doc):
+    shape(doc, SCHEMA)
+    ids, facts = set(), set()
+    for c in doc["chapters"]:
+        name = c["id"]
+        if name in ids:
+            raise ValueError(f"Duplicate chapter {name}")
+        ids.add(name)
+        people = set(c["state"]) | {s["pov"] for s in c["scenes"] if s["pov"]}
+        facts.update(c["facts"])
+        for group, missing in [("cast", people - doc["cast"].keys()),
+                               ("facts", set(c["focus"]) - facts)]:
+            if missing:
+                raise ValueError(f"{name}: unknown {group} {sorted(missing)}")
+
+
+    from continuity import plan
+    return plan(doc)
+
+
+def replay(chapters):
+    state, facts = {}, {}
+    for c in chapters:
+        for field, table in [("state", state), ("facts", facts)]:
+            for key, text in c[field].items():
+                table[key] = f"{text} [{c['id']}]"
+    return state, facts
+
+
+def brief(doc, chapters, cast, recent):
+    state, facts = replay(chapters)
+    lines = ["# " + doc["title"], doc["premise"], doc["style"], "## People"]
+    for name in cast or doc["cast"]:
+        if name not in doc["cast"]:
+            raise ValueError(f"Unknown character {name}")
+        lines.append(f"**{name}** — {doc['cast'][name]} {state.get(name, '')}".strip())
+    if chapters:
+        last = chapters[-1]
+        lines.append("## Through " + last["time"])
+        lines.extend(c["title"] + " — " + c["summary"] for c in chapters[-recent:])
+        lines.append("## Carry forward")
+        lines.extend(f"{key} — {facts[key]}" for key in last["focus"])
+    return "\n\n".join(lines)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("command", choices=["check", "brief", "find", "audience"])
+    parser.add_argument("ledger", type=Path)
+    parser.add_argument("phrase", nargs="?")
+    parser.add_argument("--through", type=int, help="Number of chapters to include")
+    parser.add_argument("--recent", type=int, default=3)
+    parser.add_argument("--cast", nargs="+")
+    args = parser.parse_args()
+    try:
+        doc = json.loads(args.ledger.read_text(encoding="utf8"), object_pairs_hook=unique,
+                         parse_constant=invalid)
+        runs = check(doc)
+        if args.command == "audience":
+            if args.phrase not in runs:
+                raise ValueError("Choose a release ID: " + ", ".join(runs))
+            result = runs[args.phrase]
+            for phase in ("entry", "new", "exit"):
+                print(phase.upper())
+                for key in result[phase]:
+                    print(key, doc["events"][key])
+            return
+        if args.command == "check":
+            print(f"Valid Story Ledger 0.2. {len(doc['chapters'])} chapters.")
+            return
+        if args.through is not None and not 0 <= args.through <= len(doc["chapters"]):
+            raise ValueError("Chapter count outside ledger")
+        chapters = doc["chapters"][:args.through]
+        if args.command == "brief":
+            if args.recent < 1:
+                raise ValueError("--recent must be positive")
+            print(brief(doc, chapters, args.cast, args.recent))
+        else:
+            if not args.phrase:
+                raise ValueError("Supply a search phrase")
+            for c in chapters:
+                entries = [(k, c[k]) for k in ("title", "time", "summary")]
+                for field in ("state", "facts"):
+                    entries.extend((field + "." + k, v) for k, v in c[field].items())
+                entries.extend(("event." + key, doc["events"][key])
+                               for scene in c["scenes"] for key in scene.get("events", []))
+                entries.extend(("/" + str(i), " · ".join(str(v) for v in s.values()))
+                               for i, s in enumerate(c["scenes"], 1))
+                for label, text in entries:
+                    if args.phrase.casefold() in (label + " " + text).casefold():
+                        print(c["id"], label, text)
+    except (ValueError, OSError) as error:
+        parser.error(str(error))
+
+
+if __name__ == "__main__":
+    main()

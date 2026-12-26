@@ -1,0 +1,153 @@
+{
+  "skel_version": "2.10",
+  "metadata": {
+    "story_id": "9018d136-a627-5390-9b30-83194b01b606",
+    "title": "Who Rang It?",
+    "lifecycle": "draft",
+    "series": {
+      "series_id": "low-water-reels",
+      "series_title": "Low Water",
+      "season": 1,
+      "episode": 1
+    },
+    "extensions": {
+      "x-story-ledger": {
+        "id": "reel_1",
+        "medium": "short",
+        "from": "signal",
+        "through": "signal",
+        "version": "0.2",
+        "series": "low-water",
+        "sources": {
+          "bell_vertical": "signal/1",
+          "rope_vertical": "signal/1"
+        },
+        "events": {
+          "bell_vertical": "stroke",
+          "rope_vertical": "severed"
+        },
+        "style": "North Atlantic coast, 1890s. Charcoal shadows, low winter light, cobalt accents. Keep the ship indistinct.",
+        "profile": "reels",
+        "delivery": {
+          "medium": "short",
+          "aspect": "9:16",
+          "rating": "General",
+          "distribution": "Reels",
+          "direction": "Center the bell and leave the lower quarter clear for captions.",
+          "blocked_tags": [
+            "ship_reveal"
+          ],
+          "max_ms": 15000
+        },
+        "identities": {
+          "sol": {
+            "assets": [],
+            "mannerisms": "Uses two fingers to adjust his spectacles."
+          }
+        },
+        "looks": {
+          "bell_vertical": {
+            "sol": "Same blue coat, rain darkening the patched right elbow."
+          }
+        }
+      },
+      "x-video": {
+        "version": "0.1",
+        "unit": "ms",
+        "duration_ms": 6000,
+        "aspect": "9:16",
+        "timeline": [
+          {
+            "start_ms": 0,
+            "end_ms": 3500,
+            "motion": "Rise slowly behind him.",
+            "ambience": "One bell stroke decays.",
+            "caption": "ONE STROKE",
+            "shot_ref": "bell_vertical"
+          },
+          {
+            "start_ms": 3500,
+            "end_ms": 6000,
+            "motion": "Tilt down the empty shaft to both cut ends.",
+            "ambience": "Water drips.",
+            "caption": "WHO RANG IT?",
+            "shot_ref": "rope_vertical"
+          }
+        ]
+      }
+    }
+  },
+  "characters": [
+    {
+      "name": "Sol",
+      "identity_lock": "Adult registrar, shaved head, round wire spectacles, dark beard.",
+      "default_wardrobe": "Blue wool coat with a patched right elbow.",
+      "voice": {
+        "description": "Soft baritone, counts under his breath."
+      },
+      "id": "sol"
+    }
+  ],
+  "props": [
+    {
+      "id": "rope",
+      "name": "Rope",
+      "description": "Tarred hemp with a fresh diagonal cut."
+    }
+  ],
+  "shots": [
+    {
+      "id": "bell_vertical",
+      "scene_id": "scene_bell_vertical",
+      "action": "Sol looks up. The still bell fills the space above his head.",
+      "duration": 3.5,
+      "character_refs": [
+        "sol"
+      ],
+      "prop_refs": [],
+      "v_setup": {
+        "size": "cu",
+        "angle": "eye"
+      }
+    },
+    {
+      "id": "rope_vertical",
+      "scene_id": "scene_bell_vertical",
+      "action": "Both cut ends lie in a puddle beneath the bell.",
+      "duration": 2.5,
+      "character_refs": [],
+      "prop_refs": [
+        "rope"
+      ],
+      "v_setup": {
+        "size": "ins",
+        "angle": "eye"
+      }
+    }
+  ],
+  "scenes": [
+    {
+      "id": "scene_bell_vertical",
+      "act_id": "main",
+      "loc": {
+        "name": "Bell tower",
+        "type": "INT",
+        "tod": "DUSK"
+      },
+      "header": "INT. Bell tower - DUSK",
+      "shot_refs": [
+        "bell_vertical",
+        "rope_vertical"
+      ]
+    }
+  ],
+  "acts": [
+    {
+      "id": "main",
+      "title": "Who Rang It?",
+      "scene_refs": [
+        "scene_bell_vertical"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,198 @@
+{
+  "skel_version": "2.10",
+  "metadata": {
+    "story_id": "f791c23a-29ce-5e34-8b64-a8fc0d1d1f02",
+    "title": "Vessels Lost",
+    "lifecycle": "draft",
+    "series": {
+      "series_id": "low-water-shorts",
+      "series_title": "Low Water",
+      "season": 1,
+      "episode": 1
+    },
+    "extensions": {
+      "x-story-ledger": {
+        "id": "short_1",
+        "medium": "short",
+        "from": "arrival",
+        "through": "signal",
+        "version": "0.2",
+        "series": "low-water",
+        "sources": {
+          "ink_vertical": "arrival/2",
+          "bell_vertical": "signal/1",
+          "rope_vertical": "signal/1"
+        },
+        "events": {
+          "ink_vertical": "register",
+          "bell_vertical": "stroke",
+          "rope_vertical": "severed"
+        },
+        "style": "North Atlantic coast, 1890s. Charcoal shadows, low winter light, cobalt accents. Keep the ship indistinct.",
+        "profile": "shorts",
+        "delivery": {
+          "medium": "short",
+          "aspect": "9:16",
+          "rating": "General",
+          "distribution": "Shorts",
+          "direction": "Start on the register. Match the ink stroke to the bell stroke.",
+          "blocked_tags": [
+            "ship_reveal"
+          ],
+          "max_ms": 15000
+        },
+        "identities": {
+          "sol": {
+            "assets": [],
+            "mannerisms": "Uses two fingers to adjust his spectacles."
+          }
+        },
+        "looks": {
+          "bell_vertical": {
+            "sol": "Same blue coat, rain darkening the patched right elbow."
+          }
+        }
+      },
+      "x-video": {
+        "version": "0.1",
+        "unit": "ms",
+        "duration_ms": 10000,
+        "aspect": "9:16",
+        "timeline": [
+          {
+            "start_ms": 0,
+            "end_ms": 4000,
+            "motion": "Track the nib down the narrow column.",
+            "ambience": "Nib scratches.",
+            "caption": "VESSELS LOST",
+            "shot_ref": "ink_vertical"
+          },
+          {
+            "start_ms": 4000,
+            "end_ms": 7500,
+            "motion": "Rise slowly behind him.",
+            "ambience": "One bell stroke decays.",
+            "caption": "ONE STROKE",
+            "shot_ref": "bell_vertical"
+          },
+          {
+            "start_ms": 7500,
+            "end_ms": 10000,
+            "motion": "Tilt down the empty shaft to both cut ends.",
+            "ambience": "Water drips.",
+            "caption": "WHO RANG IT?",
+            "shot_ref": "rope_vertical"
+          }
+        ]
+      }
+    }
+  },
+  "characters": [
+    {
+      "name": "Sol",
+      "identity_lock": "Adult registrar, shaved head, round wire spectacles, dark beard.",
+      "default_wardrobe": "Blue wool coat with a patched right elbow.",
+      "voice": {
+        "description": "Soft baritone, counts under his breath."
+      },
+      "id": "sol"
+    }
+  ],
+  "props": [
+    {
+      "id": "register",
+      "name": "Register",
+      "description": "Wide clothbound book with green marbled endpapers."
+    },
+    {
+      "id": "rope",
+      "name": "Rope",
+      "description": "Tarred hemp with a fresh diagonal cut."
+    }
+  ],
+  "shots": [
+    {
+      "id": "ink_vertical",
+      "scene_id": "scene_ink_vertical",
+      "action": "Sol enters Kestrel under Vessels Lost.",
+      "duration": 4.0,
+      "character_refs": [
+        "sol"
+      ],
+      "prop_refs": [
+        "register"
+      ],
+      "v_setup": {
+        "size": "ins",
+        "angle": "eye"
+      }
+    },
+    {
+      "id": "bell_vertical",
+      "scene_id": "scene_bell_vertical",
+      "action": "Sol looks up. The still bell fills the space above his head.",
+      "duration": 3.5,
+      "character_refs": [
+        "sol"
+      ],
+      "prop_refs": [],
+      "v_setup": {
+        "size": "cu",
+        "angle": "eye"
+      }
+    },
+    {
+      "id": "rope_vertical",
+      "scene_id": "scene_bell_vertical",
+      "action": "Both cut ends lie in a puddle beneath the bell.",
+      "duration": 2.5,
+      "character_refs": [],
+      "prop_refs": [
+        "rope"
+      ],
+      "v_setup": {
+        "size": "ins",
+        "angle": "eye"
+      }
+    }
+  ],
+  "scenes": [
+    {
+      "id": "scene_ink_vertical",
+      "act_id": "main",
+      "loc": {
+        "name": "Office",
+        "type": "INT",
+        "tod": "DUSK"
+      },
+      "header": "INT. Office - DUSK",
+      "shot_refs": [
+        "ink_vertical"
+      ]
+    },
+    {
+      "id": "scene_bell_vertical",
+      "act_id": "main",
+      "loc": {
+        "name": "Bell tower",
+        "type": "INT",
+        "tod": "DUSK"
+      },
+      "header": "INT. Bell tower - DUSK",
+      "shot_refs": [
+        "bell_vertical",
+        "rope_vertical"
+      ]
+    }
+  ],
+  "acts": [
+    {
+      "id": "main",
+      "title": "Vessels Lost",
+      "scene_refs": [
+        "scene_ink_vertical",
+        "scene_bell_vertical"
+      ]
+    }
+  ]
+}

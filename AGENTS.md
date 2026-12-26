@@ -1,0 +1,20 @@
+# Working with Story Ledger
+
+Use this as a handoff when an author asks you to continue or audit a story. In the examples below, substitute the author’s ledger, checks file and manuscript folder. The bundled example is fictional and has no manuscript folder.
+
+## Enter a story
+
+1. Read the author’s instructions and the latest brief. Run `python3 ledger.py brief examples/low-water.json --with-recall`. For earlier points use `--through N`. The output is private author knowledge. A cast filter does not hide author facts.
+2. Read the final scene and the exact passages for any object, promise or disputed conversation you intend to reuse. Find a scene with `python3 ledger.py recall examples/low-water.json returning`.
+3. Identify the viewpoint character’s immediate want. Separate what happened, what they witnessed, what someone claimed and what the audience knows. Mark an inference as uncertain. Keep unused ideas out of the event log.
+
+## Test a draft
+
+Run `python3 storytest.py examples/low-water.json examples/low-water.checks.json --json`. With numbered Markdown sources add `--chapters PATH --strict` once the project has text checks. See [TESTING.md](TESTING.md) for the input contract.
+
+- Check the chapters, scenes and prose coverage counts. Zero failures with zero prose anchors says nothing about manuscript wording.
+- Read each new scene against the previous exit and the referenced earlier passages. Track possessions, physical condition, time, travel and who could see or hear the action. Look for implied knowledge, paraphrased spoilers and changes in voice. The command cannot judge these.
+- When evidence conflicts, give the author the two scene addresses and the smallest repair. Preserve deliberate lies, flashbacks and uncertainty. Fix the source of the error. Never remove a check just to turn a failure green.
+- After an accepted change, add an event for a new disclosure. Update affected facts, complete character states, and the few focus keys needed next. Add an independent check before rerunning. Report any remaining risks and the difference between automated checks and editorial findings.
+
+Keep private sources and reports outside the public kit. Never publish a real project as a demonstration without authorization.

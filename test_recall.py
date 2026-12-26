@@ -53,10 +53,13 @@ class RecallTest(unittest.TestCase):
         self.assertEqual(ledger.brief(self.doc, chapters, None, 1),
                          ledger.brief(self.doc, chapters, None, 1, True))
 
-    def test_optional(self):
+    def test_over_budget(self):
         del self.doc['extensions']['x-recall']
         ledger.check(self.doc)
-        self.assertEqual(self.view(1,budget=1),'')
+        result = self.view(1,budget=1)
+        self.assertIn("evidence", result)
+        self.assertIn("ledger.py recall", result)
+        self.assertNotIn("splice", result)
 
 
 if __name__ == '__main__':

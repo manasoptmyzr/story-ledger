@@ -1,0 +1,11 @@
+{
+  "events": {
+    "returning": {"pov": "mara", "set": {"mara.ship": "seen"}, "record": {"state.mara": "has told nobody"}},
+    "register": {"pov": "sol", "set": {"sol.ship": "lost"}, "record": {"state.sol": "believes the Kestrel sank"}},
+    "stroke": {"expect": {"sol.ship": "lost"}, "set": {"sol.ship": "uncertain"}},
+    "severed": {"set": {"rope": "floor"}},
+    "conceal": {"expect": {"rope": "floor"}, "set": {"rope": "sol"}, "record": {"facts.bell": "Sol has both ends"}}
+  },
+  "watch": {"state.sol": ["register", "stroke"]},
+  "final": {"sol.ship": "uncertain", "rope": "sol"}
+}

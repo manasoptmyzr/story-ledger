@@ -36,4 +36,4 @@ Use an existing fact key as the stable ID for a changing detail. Each note is ke
 
 The CLI checks references on `check`. It uses the selected chapter prefix for both notes and current facts. This cannot prevent a human putting a future spoiler in an earlier note. Audience permissions for an adaptation are a separate concern.
 
-Automatic recall follows one link from active facts, in topic order, and skips whole topics that would exceed 480 words. Explicit topic lookup has no word cap. The automatic mode assumes a brief already shows the active facts. Old ledgers work without changes. This feature is available in the Python tools. No external database or change to the core format is required.
+Automatic recall follows one link from active facts, in topic order, and lists the names of visible topics that would exceed the 480-word content budget. Use neutral topic names and keep the most important topics first. Explicit topic lookup has no word cap. The automatic mode assumes a brief already shows the active facts. Old ledgers work without changes. This feature is available in the Python tools. No external database or change to the core format is required.

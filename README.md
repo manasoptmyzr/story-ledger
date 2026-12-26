@@ -4,7 +4,7 @@
 
 **Keep a long-running story consistent across chapters, collaborators, and adaptations.** Story Ledger is an open JSON format with an offline reader and Python tools for tracking story facts, character knowledge, and audience reveals.
 
-[Download the kit](https://github.com/manasoptmyzr/story-ledger/archive/refs/heads/main.zip) · [Writer’s guide](GUIDE.md) · [Example story](examples/low-water.json) · [Format specification](SPEC.md) · [MIT license](LICENSE)
+[Download the kit](https://github.com/manasoptmyzr/story-ledger/archive/refs/heads/main.zip) · [Writer’s guide](GUIDE.md) · [AI agent guide](AGENTS.md) · [Continuity tests](TESTING.md) · [Example story](examples/low-water.json) · [Format specification](SPEC.md) · [MIT license](LICENSE)
 
 > Mara spots a familiar blue splice in the rigging. The *Kestrel* is afloat. Downstairs, her brother Sol signs the register declaring it lost.
 >
@@ -60,6 +60,16 @@ The brief includes current beliefs, recent summaries, and active facts. With [sc
 > 1.2 [register] Sol has a report, not a sighting.
 
 The numbers locate the scenes. The event IDs stay the same when you move them. Use the same approach for a recurring prop, a promise someone broke, or a private gesture that changes meaning.
+
+## Test continuity after a rewrite
+
+Ask your writing agent to read [AGENTS.md](AGENTS.md) and run the [continuity checks](TESTING.md). Move a reveal too early, put a prop in the wrong hands, or change a scene’s viewpoint and an explicit test can flag the affected scene.
+
+```sh
+python3 storytest.py examples/low-water.json examples/low-water.checks.json --json
+```
+
+The example checks the ledger alone. Add numbered chapters and text assertions to check actual passages. The report shows how many scenes have prose coverage. An editor still needs to judge what characters imply or leave unsaid.
 
 ## Adapt the story
 

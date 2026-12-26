@@ -34,6 +34,7 @@ def validate(cards, events, facts):
 def render(cards, where, facts, keys, *, explicit=False, budget=480):
     """One hop from selected facts. Use only event locations in the selected prefix."""
     output = []
+    skipped = []
     used = set(keys) if not explicit else set()
     if explicit:
         unknown = set(keys) - cards.keys() - where.keys() - facts.keys()
@@ -51,8 +52,11 @@ def render(cards, where, facts, keys, *, explicit=False, budget=480):
         block = '**' + topic + '**\n\n' + '\n\n'.join(lines)
         count = len(block.split())
         if not explicit and count > budget:
+            skipped.append(topic)
             continue
         output.append(block)
         budget -= count
         used.update(extra)
+    if skipped:
+        output.append("More topics available via ledger.py recall — " + ", ".join(skipped))
     return '\n\n'.join(output)

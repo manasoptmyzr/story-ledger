@@ -90,7 +90,11 @@ def check(doc):
         import recall
         recall.validate(doc['extensions']['x-recall'], doc['events'], facts)
     from continuity import plan
-    return plan(doc)
+    runs = plan(doc)
+    if "x-intent" in doc.get("extensions", {}):
+        import intent
+        intent.validate(doc)
+    return runs
 
 
 def replay(chapters):
@@ -105,6 +109,10 @@ def replay(chapters):
 def brief(doc, chapters, cast, recent, with_recall=False):
     state, facts = replay(chapters)
     lines = ["# " + doc["title"], doc["premise"], doc["style"], "## People"]
+    data = doc.get("extensions", {}).get("x-intent")
+    if data:
+        import intent
+        lines.insert(3, intent.handoff(data, chapters, facts, chapters[-1]["focus"] if chapters else []))
     for name in cast or doc["cast"]:
         if name not in doc["cast"]:
             raise ValueError(f"Unknown character {name}")
@@ -126,7 +134,7 @@ def brief(doc, chapters, cast, recent, with_recall=False):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("command", choices=["check", "brief", "find", "audience", "recall"])
+    parser.add_argument("command", choices=["check", "brief", "find", "audience", "recall", "direction"])
     parser.add_argument("ledger", type=Path)
     parser.add_argument("phrase", nargs="?")
     parser.add_argument("--through", type=int, help="Number of chapters to include")
@@ -134,7 +142,11 @@ def main():
     parser.add_argument("--cast", nargs="+")
     parser.add_argument("--with-recall", action="store_true",
                         help="Append related scene notes to the writer brief")
+    parser.add_argument("--require-reviewed", action="store_true",
+                        help="Fail direction if a completed interval has no editorial review")
     args = parser.parse_args()
+    if args.require_reviewed and args.command != "direction":
+        parser.error("--require-reviewed works only with direction")
     if args.with_recall and args.command != "brief":
         parser.error("--with-recall works only with brief")
     try:
@@ -156,7 +168,12 @@ def main():
         if args.through is not None and not 0 <= args.through <= len(doc["chapters"]):
             raise ValueError("Chapter count outside ledger")
         chapters = doc["chapters"][:args.through]
-        if args.command == "recall":
+        if args.command == "direction":
+            import intent
+            print(intent.review(doc, chapters))
+            if args.require_reviewed and intent.due(doc["extensions"]["x-intent"], chapters):
+                raise ValueError("Editorial review missing at a completed checkpoint")
+        elif args.command == "recall":
             import recall
             where = recall.locations(chapters)
             _, facts = replay(chapters)

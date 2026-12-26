@@ -18,3 +18,7 @@ Run `python3 storytest.py examples/low-water.json examples/low-water.checks.json
 - After an accepted change, add an event for a new disclosure. Update affected facts, complete character states, and the few focus keys needed next. Add an independent check before rerunning. Report any remaining risks and the difference between automated checks and editorial findings.
 
 Keep private sources and reports outside the public kit. Never publish a real project as a demonstration without authorization.
+
+## Review direction separately
+
+At planning time run `python3 ledger.py direction examples/low-water.json` for a ledger with x-intent. See [INTENT.md](INTENT.md). Read the intended audience and goals, then compare the latest complete interval with earlier ones. Read relevant passages before writing a review. Record each goal, including deliberate absences. Ask whether a reader still gets the experience promised across the work. Do not convert a watch note into a demand on the next chapter. Do not alter the author's promise to fit a draft. Run with `--require-reviewed` after filing. Protect fragile knowledge distinctions independently of optional recall.

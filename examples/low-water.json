@@ -125,6 +125,38 @@
           "conceal": "Sol hides the rope. Mara is not established as a witness."
         }
       }
+    },
+    "x-intent": {
+      "audience": "Readers of coastal mysteries who enjoy having better evidence than the people in charge.",
+      "promise": "Keep the tension between what the siblings can prove and what the harbour accepts as true.",
+      "interval": 2,
+      "protect": [
+        "ship"
+      ],
+      "goals": {
+        "doubt": "Let the reader notice contradictory evidence.",
+        "kinship": "Keep the cost of divided loyalties personal."
+      },
+      "reviews": {
+        "signal": {
+          "doubt": {
+            "reading": "present",
+            "events": [
+              "returning",
+              "register",
+              "stroke"
+            ],
+            "note": "The register and the sighting conflict. The bell unsettles Sol without settling what happened."
+          },
+          "kinship": {
+            "reading": "resting",
+            "events": [
+              "conceal"
+            ],
+            "note": "The siblings have not confronted each other. Sol hiding the rope leaves room for the question of trust."
+          }
+        }
+      }
     }
   }
 }

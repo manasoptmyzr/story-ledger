@@ -526,6 +526,97 @@
         "cuts"
       ],
       "additionalProperties": false
+    },
+    "intent": {
+      "type": "object",
+      "properties": {
+        "audience": {
+          "type": "string",
+          "minLength": 1
+        },
+        "promise": {
+          "type": "string",
+          "minLength": 1
+        },
+        "interval": {
+          "type": "integer",
+          "minimum": 2
+        },
+        "goals": {
+          "type": "object",
+          "propertyNames": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_-]*$"
+          },
+          "additionalProperties": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minProperties": 1
+        },
+        "protect": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_-]*$"
+          },
+          "uniqueItems": true
+        },
+        "reviews": {
+          "type": "object",
+          "propertyNames": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_-]*$"
+          },
+          "additionalProperties": {
+            "type": "object",
+            "propertyNames": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9_-]*$"
+            },
+            "additionalProperties": {
+              "type": "object",
+              "properties": {
+                "reading": {
+                  "type": "string",
+                  "enum": [
+                    "present",
+                    "resting",
+                    "watch"
+                  ]
+                },
+                "events": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "pattern": "^[a-z][a-z0-9_-]*$"
+                  },
+                  "uniqueItems": true
+                },
+                "note": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "required": [
+                "reading",
+                "events",
+                "note"
+              ],
+              "additionalProperties": false
+            }
+          }
+        }
+      },
+      "required": [
+        "audience",
+        "promise",
+        "interval",
+        "goals",
+        "protect",
+        "reviews"
+      ],
+      "additionalProperties": false
     }
   },
   "type": "object",
@@ -574,6 +665,9 @@
       "properties": {
         "x-series": {
           "$ref": "#/$defs/series"
+        },
+        "x-intent": {
+          "$ref": "#/$defs/intent"
         }
       }
     },

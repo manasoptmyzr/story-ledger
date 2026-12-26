@@ -7,5 +7,17 @@
   "chapters": [],
   "ideas": [],
   "events": {},
-  "identities": {}
+  "identities": {},
+  "extensions": {
+    "x-intent": {
+      "audience": "Who chooses this story, and what draws them back?",
+      "promise": "What experience should the whole work deliver?",
+      "interval": 5,
+      "protect": [],
+      "goals": {
+        "experience": "What should a reader feel across several chapters?"
+      },
+      "reviews": {}
+    }
+  }
 }

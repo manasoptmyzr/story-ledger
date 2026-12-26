@@ -1,5 +1,9 @@
 # A working rhythm for writers
 
+## Before starting a series
+
+Describe the intended reader and the experience they return for. Use [direction reviews](INTENT.md) to check the work in stretches. Let individual chapters vary.
+
 ## Before the next scene
 
 Read the current brief and the preceding scene. Choose the viewpoint. Ask what that person wants right now, what they can know, and what the reader knows that they do not. Search for the last appearance of any returning clue. Read the source passage if the exact words matter.

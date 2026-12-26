@@ -42,6 +42,14 @@ Copy [the blank template](template.json) or adapt [the two-chapter example](exam
 
 For a handoff to a co-writer or AI assistant, send the brief and selected passages that establish voice. The brief can contain author secrets even when you select a single character.
 
+## Does the series still feel like the same story?
+
+Describe your intended readers and the experience they come back for. [Direction reviews](INTENT.md) look across several chapters at a time, so a quiet chapter can stay quiet. Protect easily confused facts separately from recent scene notes.
+
+```sh
+python3 ledger.py direction examples/low-water.json
+```
+
 ## Make a writing brief
 
 Run from the extracted folder using Python 3.9+ and the standard library.

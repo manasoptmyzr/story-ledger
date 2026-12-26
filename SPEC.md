@@ -13,7 +13,7 @@ One UTF-8 JSON object, preferably named with the .ledger.json suffix. All object
 | events | Map of stable event ID to a disclosure suitable for a reader who has reached that event |
 | chapters | Ordered array. Empty for a new work |
 | ideas | Optional array of proposals excluded from replay |
-| extensions | Optional namespaced data. x-series is defined in [SERIES.md](SERIES.md) |
+| extensions | Optional namespaced data. x-series is defined in [SERIES.md](SERIES.md). Optional x-recall links facts to scenes as described in [RECALL.md](RECALL.md) |
 
 An identity requires name. Optional fields include identity_lock, default_wardrobe, voice.description, mannerisms, looks (look ID to complete description), and assets (kind, locator, status). Status is candidate, approved or retired. Locators are inert text. Only approved references enter production handoffs. The exporter neither embeds nor authorizes assets. Other identity fields are preserved in the source for interoperability. Keep future identities, secrets and private references out of standing text supplied to collaborators.
 

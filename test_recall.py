@@ -37,6 +37,22 @@ class RecallTest(unittest.TestCase):
             with self.assertRaises(ValueError):
                 ledger.check(doc)
 
+    def test_writer_brief(self):
+        early = self.doc["chapters"][:1]
+        default = ledger.brief(self.doc, early, ["sol"], 1)
+        self.assertNotIn("Related scenes", default)
+        result = ledger.brief(self.doc, early, ["sol"], 1, with_recall=True)
+        self.assertTrue(result.startswith(default))
+        self.assertIn("1.1 [returning]", result)
+        self.assertNotIn("conceal", result)
+        self.assertNotIn("Related scenes", ledger.brief(self.doc, [], None, 1, True))
+
+    def test_no_extension(self):
+        del self.doc["extensions"]["x-recall"]
+        chapters = self.doc["chapters"]
+        self.assertEqual(ledger.brief(self.doc, chapters, None, 1),
+                         ledger.brief(self.doc, chapters, None, 1, True))
+
     def test_optional(self):
         del self.doc['extensions']['x-recall']
         ledger.check(self.doc)

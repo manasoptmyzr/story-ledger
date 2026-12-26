@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="298" viewBox="0 0 1200 298" role="img" aria-labelledby="title desc">
+<title id="title">Story Ledger</title><desc id="desc">A lighthouse illuminates a ship on the coast of Low Water.</desc>
+<defs>
+ <linearGradient id="sky" x2="1" y2=".25"><stop stop-color="#0a202f"/><stop offset="1" stop-color="#164954"/></linearGradient>
+ <linearGradient id="ray"><stop stop-color="#ffd688" stop-opacity="0"/><stop offset="1" stop-color="#ffd688" stop-opacity=".66"/></linearGradient>
+ <pattern id="ripples" width="127" height="19" patternUnits="userSpaceOnUse"><path d="M0 2h32m9 0h19m27 8h40M17 15h42" stroke="#6caaa5" opacity=".48"/></pattern>
+</defs>
+<rect width="1200" height="298" rx="12" fill="url(#sky)"/>
+<g fill="none" stroke="#87bbb4" opacity=".25"><circle cx="998" cy="94" r="147"/><circle cx="998" cy="94" r="212"/><path d="M758 94h442M998 0v212"/></g>
+<path fill="url(#ray)" d="M998 90 589 46v155L998 99Z"/>
+<g fill="#fce0a1"><circle cx="701" cy="42" r="2"/><circle cx="882" cy="34" r="2"/><circle cx="1134" cy="53" r="2"/><circle cx="1061" cy="129" r="2"/></g>
+<path fill="#32717a" d="M607 210l109-16 47 3 119-23 53 10 122-11 143-38v135H607Z"/>
+<path fill="#0c3545" d="M607 210h593v76q0 12-12 12H607Z"/>
+<rect x="607" y="211" width="532" height="85" fill="url(#ripples)"/>
+<path d="M998 53v19m-28 36h56m-52-12v12m48-12v12" stroke="#081d2b" stroke-width="4"/>
+<path d="M978 80l20-15 20 15Z" fill="#f58155"/><path fill="#ffe6a3" d="M982 82h32v22h-32z"/><path fill="#f8e8c5" d="M983 110h30l13 106h-56z"/>
+<path d="M980 135h36l3 24h-42z" fill="#e26b46"/><path fill="#092330" d="M994 119h8v11h-8zm-1 48h10v11h-10z"/>
+<path fill="#091f2d" d="M819 298l50-26 19-30 31-4 30-32 63-8 49 8 42-20 97-6v106q0 12-12 12Z"/>
+<path fill="#ffdf99" d="M931 197h10v9h-10zm15 0h9v9h-9z"/><path d="M917 194l25-15 26 15Z" fill="#e2774c"/>
+<path d="M692 201h103l-19 16h-68zM742 139v64" stroke="#071d2b" stroke-width="4" fill="#071d2b"/>
+<path fill="#e6cfa6" d="M737 145l-35 51h35zm10 10v41h36z"/>
+<path stroke="#efb770" stroke-width="2" d="M63 55h56M63 238h440"/>
+<text x="137" y="60" fill="#f9ce8e" font-family="monospace" font-size="15" letter-spacing="3">OPEN STORY FORMAT   /   0.2</text>
+<text x="57" y="158" fill="#fff6de" font-size="91" font-family="Georgia,serif">Story Ledger</text>
+<text x="63" y="206" fill="#c1ded8" font-size="25" font-family="Arial,sans-serif">Who knows what, and when?</text>
+</svg>

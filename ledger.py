@@ -102,7 +102,7 @@ def replay(chapters):
     return state, facts
 
 
-def brief(doc, chapters, cast, recent):
+def brief(doc, chapters, cast, recent, with_recall=False):
     state, facts = replay(chapters)
     lines = ["# " + doc["title"], doc["premise"], doc["style"], "## People"]
     for name in cast or doc["cast"]:
@@ -115,6 +115,12 @@ def brief(doc, chapters, cast, recent):
         lines.extend(c["title"] + " — " + c["summary"] for c in chapters[-recent:])
         lines.append("## Carry forward")
         lines.extend(f"{key} — {facts[key]}" for key in last["focus"])
+        if with_recall:
+            import recall
+            notes = recall.render(doc.get("extensions", {}).get("x-recall", {}),
+                                  recall.locations(chapters), facts, last["focus"])
+            if notes:
+                lines.extend(["## Related scenes", notes])
     return "\n\n".join(lines)
 
 
@@ -126,7 +132,11 @@ def main():
     parser.add_argument("--through", type=int, help="Number of chapters to include")
     parser.add_argument("--recent", type=int, default=3)
     parser.add_argument("--cast", nargs="+")
+    parser.add_argument("--with-recall", action="store_true",
+                        help="Append related scene notes to the writer brief")
     args = parser.parse_args()
+    if args.with_recall and args.command != "brief":
+        parser.error("--with-recall works only with brief")
     try:
         doc = json.loads(args.ledger.read_text(encoding="utf8"), object_pairs_hook=unique,
                          parse_constant=invalid)
@@ -162,7 +172,7 @@ def main():
         elif args.command == "brief":
             if args.recent < 1:
                 raise ValueError("--recent must be positive")
-            print(brief(doc, chapters, args.cast, args.recent))
+            print(brief(doc, chapters, args.cast, args.recent, args.with_recall))
         else:
             if not args.phrase:
                 raise ValueError("Supply a search phrase")

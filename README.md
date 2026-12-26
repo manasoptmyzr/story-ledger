@@ -1,36 +1,84 @@
-# Story Ledger 0.2
+![Story Ledger — Who knows what, and when? A lighthouse beams across the water toward a ship.](docs/banner.svg)
 
-An open, portable format for story continuity across prose, comics, video and short-form adaptations. Draft release · MIT.
+# Story Ledger
 
-**Open [index.html](index.html) in a browser** to explore *Low Water*. In the comic Mara recognizes the ship in issue one. The video waits until episode two. The two vertical shorts show the mystery without giving away the ship. Select a release to see which events a returning audience knows. Save the handoff as text. Local files stay in the tab.
+**Keep a long-running story consistent across chapters, collaborators, and adaptations.** Story Ledger is an open JSON format with an offline reader and Python tools for tracking story facts, character knowledge, and audience reveals.
 
-[Scene recall](RECALL.md) · [Format](SPEC.md) · [Writing guide](GUIDE.md) · [Production](SERIES.md) · [Upgrade](MIGRATION.md) · [Schema](schema.json) · [Contribute](CONTRIBUTING.md)
+[Download the kit](https://github.com/manasoptmyzr/story-ledger/archive/refs/heads/main.zip) · [Writer’s guide](GUIDE.md) · [Example story](examples/low-water.json) · [Format specification](SPEC.md) · [MIT license](LICENSE)
 
-## Start a project
+> Mara spots a familiar blue splice in the rigging. The *Kestrel* is afloat. Downstairs, her brother Sol signs the register declaring it lost.
+>
+> **If Sol tells someone the ship sank, is that a continuity error?**
 
-Copy [template.json](template.json) or [the prose example](examples/low-water.json). Keep the manuscript in your editor. Use the ledger to record stable profiles, changing beliefs, author facts and the events the reader learns. Add production plans only when needed. [The full example](examples/low-water.series.json) contains six releases.
+It depends on who saw the ship. And if you’re adapting *Low Water*, it also depends on which version your audience has seen.
 
-Run these commands from this folder with Python 3.9+ and the standard library. The browser is a reader, not a validator.
+| At the end of the first installment | What’s established |
+| --- | --- |
+| Author | The ship is afloat. The bell rope was cut. |
+| Mara | She recognizes the ship. She hasn’t told anyone. |
+| Sol | He believes the wreck report. |
+| [Comic reader](examples/exports/issue_1.audience.md) | Saw Mara recognize the ship before Sol signed. |
+| [Video viewer](examples/exports/episode_1.audience.md) | Saw Mara on watch and Sol sign. The sighting comes in [episode two](examples/exports/episode_2.audience.md). |
+
+## Try it in a minute
+
+1. [Download the ZIP](https://github.com/manasoptmyzr/story-ledger/archive/refs/heads/main.zip) and extract it.
+2. Open **index.html** in your browser. The *Low Water* example is built in.
+3. Compare the first comic and video releases. Look for what each audience knows at the end.
+
+The reader works offline. No account, API key, build step, or model required.
+
+## Start your own story
+
+Copy [the blank template](template.json) or adapt [the two-chapter example](examples/low-water.json). Keep your manuscript in the editor you already use. After each chapter, record what changed.
+
+| Put this in… | When you want to remember… |
+| --- | --- |
+| `facts` | What actually happened, including unresolved questions |
+| `state` | What each character believes, suspects, or has misunderstood |
+| `events` | Which scene first revealed something to a reader |
+| `focus` | The few details the next writer needs at hand |
+| `ideas` | Possibilities you haven’t committed to yet |
+
+For a handoff to a co-writer or AI assistant, send the brief and selected passages that establish voice. The brief can contain author secrets even when you select a single character.
+
+## Make a writing brief
+
+Run from the extracted folder using Python 3.9+ and the standard library.
 
 ```sh
-python3 ledger.py check examples/low-water.series.json
-python3 ledger.py brief examples/low-water.series.json --through 1 --cast sol
-python3 ledger.py find examples/low-water.series.json bell
-python3 ledger.py recall examples/low-water.json evidence --through 1
+python3 ledger.py check examples/low-water.json
+python3 ledger.py brief examples/low-water.json --through 1 --with-recall
+```
+
+The brief includes current beliefs, recent summaries, and active facts. With [scene recall](RECALL.md), it also points back to the evidence.
+
+> **evidence**
+>
+> 1.1 [returning] Mara recognizes the splice. Sol cannot see it.
+>
+> 1.2 [register] Sol has a report, not a sighting.
+
+The numbers locate the scenes. The event IDs stay the same when you move them. Use the same approach for a recurring prop, a promise someone broke, or a private gesture that changes meaning.
+
+## Adapt the story
+
+The optional [series profile](SERIES.md) tracks release order, page limits, timing, and reveals across comics, video, and shorts. Compare the [six-release example](examples/low-water.series.json) with its [exported drafts](examples/exports/).
+
+```sh
+python3 ledger.py find examples/low-water.json bell
 python3 ledger.py audience examples/low-water.series.json episode_1
 python3 series.py examples/low-water.series.json drafts
 ```
 
-The checker reads the full ledger. A brief limits the output handed to a writer. The audience command lists only recorded disclosures for the chosen release. Use a new empty folder for every export. The [prebuilt examples](examples/exports/) include production drafts and audience notes. Run the exporter to generate the corresponding author notes locally.
+Use a fresh output folder for each export. The exporter produces SKEL drafts, production notes, and timed jobs for downstream tools. Inkroom and media renderers are separate. Review actual images, dialogue, and captions for missing beats or unintended spoilers. The checker can only verify what you record.
 
-## Deploy
+## Build on the format
 
-Serve this directory directly or open index.html locally. The page embeds the example for offline use. Keep examples/exports alongside it for downloads. No build, keys, analytics or network services are required. Keep unpublished work outside the directory you serve. Git ignores generated author notes, but a static server may still serve them from disk.
+[Specification](SPEC.md) · [JSON Schema](schema.json) · [Migration from 0.1](MIGRATION.md) · [Contributing](CONTRIBUTING.md)
 
-The package contains original fictional examples and tooling. Inkroom and renderers are separate dependencies. Editorial classification, shot descriptions and spoiler annotations are human inputs. Check each release against the actual art, speech and captions before sharing.
+Story Ledger **0.2** is a draft. Run `python3 -m unittest discover` to run the tests. The browser is a reader. Use the CLI to validate files.
 
-## What changed from 0.1
+For static hosting, serve the reader and public example assets together. Keep manuscripts, ledgers, and generated author notes outside the served directory. Git ignore rules don’t prevent a web server from serving local files.
 
-Permanent event IDs replace numbered scene links in the shot library. Character identities now live in the core ledger. Profiles control release grouping, layout or timing and distribution rules. Audience replay follows actual disclosure order across each profile. See MIGRATION.md for the conversion assumptions.
-
-The MIT licence applies to this package, including the example. Your own stories retain their rights.
+The [MIT license](LICENSE) covers the kit and included examples. You retain the rights to your own stories.

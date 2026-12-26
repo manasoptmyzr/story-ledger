@@ -2,6 +2,8 @@
 
 A writer can know what happened without knowing which character saw it. Use a short topic to put a few easy-to-confuse facts beside the scenes that changed them.
 
+Use `python3 ledger.py brief examples/low-water.json --through 1 --with-recall` for a single handoff with the current facts and their scene references. This is an author view and may include secrets unknown to the selected cast.
+
 Run these commands from the kit directory.
 
 ```sh

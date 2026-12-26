@@ -157,6 +157,41 @@
           }
         }
       }
+    },
+    "x-reader-effect": {
+      "stretches": [
+        {
+          "through": "signal",
+          "entry": "A ship returning ought to be good news.",
+          "aim": "A coastal mystery where neither eyes nor records settle what happened.",
+          "open": "Whether anything supernatural occurred.",
+          "approach": "Let a routine duty produce two incompatible observations."
+        },
+        {
+          "after": "signal",
+          "span": 3,
+          "entry": "The bell should be impossible.",
+          "aim": "Fear that the siblings may prefer different answers.",
+          "open": "The source of the sound.",
+          "approach": "Give them ordinary work together and let one decision expose the cost of honesty."
+        }
+      ],
+      "deltas": {
+        "arrival": {
+          "shift": "Recognition becomes doubt about the register.",
+          "events": [
+            "returning",
+            "register"
+          ]
+        },
+        "signal": {
+          "shift": "Doubt spreads to the sound itself.",
+          "events": [
+            "stroke",
+            "severed"
+          ]
+        }
+      }
     }
   }
 }

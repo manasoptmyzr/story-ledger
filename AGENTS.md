@@ -22,3 +22,7 @@ Keep private sources and reports outside the public kit. Never publish a real pr
 ## Review direction separately
 
 At planning time run `python3 ledger.py direction examples/low-water.json` for a ledger with x-intent. See [INTENT.md](INTENT.md). Read the intended audience and goals, then compare the latest complete interval with earlier ones. Read relevant passages before writing a review. Record each goal, including deliberate absences. Ask whether a reader still gets the experience promised across the work. Do not convert a watch note into a demand on the next chapter. Do not alter the author's promise to fit a draft. Run with `--require-reviewed` after filing. Protect fragile knowledge distinctions independently of optional recall.
+
+## Plan ahead
+
+When x-reader-effect is present, run `python3 ledger.py effect examples/low-water.json` with the project ledger at outline time. Read the active stretch as a flexible proposal. Preserve open questions. Record significant changes after drafting. At a natural pause compare an independent prose-only reading to the intended impression for that stage. See [EFFECT.md](EFFECT.md). Keep future plans out of factual records and blind reading packets.

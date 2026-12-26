@@ -94,6 +94,9 @@ def check(doc):
     if "x-intent" in doc.get("extensions", {}):
         import intent
         intent.validate(doc)
+    if "x-reader-effect" in doc.get("extensions", {}):
+        import effect
+        effect.validate(doc)
     return runs
 
 
@@ -134,7 +137,7 @@ def brief(doc, chapters, cast, recent, with_recall=False):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("command", choices=["check", "brief", "find", "audience", "recall", "direction"])
+    parser.add_argument("command", choices=["check", "brief", "find", "audience", "recall", "direction", "effect"])
     parser.add_argument("ledger", type=Path)
     parser.add_argument("phrase", nargs="?")
     parser.add_argument("--through", type=int, help="Number of chapters to include")
@@ -168,7 +171,10 @@ def main():
         if args.through is not None and not 0 <= args.through <= len(doc["chapters"]):
             raise ValueError("Chapter count outside ledger")
         chapters = doc["chapters"][:args.through]
-        if args.command == "direction":
+        if args.command == "effect":
+            import effect
+            print(effect.report(doc, args.through))
+        elif args.command == "direction":
             import intent
             print(intent.review(doc, chapters))
             if args.require_reviewed and intent.due(doc["extensions"]["x-intent"], chapters):

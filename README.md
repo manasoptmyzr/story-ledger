@@ -50,6 +50,14 @@ Describe your intended readers and the experience they come back for. [Direction
 python3 ledger.py direction examples/low-water.json
 ```
 
+## What kind of story does the reader think this is?
+
+[Plan a stretch of chapters](EFFECT.md), leave questions open and compare a fresh reading with the impression you intended at that point. Record which scenes changed the reader’s expectations.
+
+```sh
+python3 ledger.py effect examples/low-water.json
+```
+
 ## Make a writing brief
 
 Run from the extracted folder using Python 3.9+ and the standard library.

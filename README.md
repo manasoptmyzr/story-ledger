@@ -22,6 +22,8 @@ It depends on who saw the ship. And if you’re adapting *Low Water*, it also de
 
 ## Try it in a minute
 
+**Writing a novel with an agent?** [Start with the portable workflow](PROJECT.md) to build a handoff, retrieve original passages, verify the manuscript and generate a reading copy from plain files. Your agent supplies creative judgment.
+
 1. [Download the ZIP](https://github.com/manasoptmyzr/story-ledger/archive/refs/heads/main.zip) and extract it.
 2. Open **index.html** in your browser. The *Low Water* example is built in.
 3. Compare the first comic and video releases. Look for what each audience knows at the end.

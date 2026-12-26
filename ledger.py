@@ -89,6 +89,13 @@ def check(doc):
     if 'x-recall' in doc.get('extensions', {}):
         import recall
         recall.validate(doc['extensions']['x-recall'], doc['events'], facts)
+    if "x-related" in doc.get("extensions", {}):
+        links = doc["extensions"]["x-related"]
+        if not isinstance(links, dict) or not all(
+                event in doc["events"] and isinstance(terms, list) and terms
+                and all(isinstance(t, str) and t.strip() for t in terms)
+                for event, terms in links.items()):
+            raise ValueError("x-related requires known events with nonempty search terms")
     from continuity import plan
     runs = plan(doc)
     if "x-intent" in doc.get("extensions", {}):

@@ -4,6 +4,8 @@ Use this as a handoff when an author asks you to continue or audit a story. In t
 
 ## Enter a story
 
+If the author folder contains project.json, start with [the portable project workflow](PROJECT.md). Run project.py build on that folder, check the coverage, read the handoff and use retrieve followed by scene for disputed details. Separate private plans from scene evidence.
+
 1. Read the author’s instructions and the latest brief. Run `python3 ledger.py brief examples/low-water.json --with-recall`. For earlier points use `--through N`. The output is private author knowledge. A cast filter does not hide author facts.
 2. Read the final scene and the exact passages for any object, promise or disputed conversation you intend to reuse. Find a scene with `python3 ledger.py recall examples/low-water.json returning`.
 3. Identify the viewpoint character’s immediate want. Separate what happened, what they witnessed, what someone claimed and what the audience knows. Mark an inference as uncertain. Keep unused ideas out of the event log.

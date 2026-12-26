@@ -14,7 +14,7 @@ class Portable(unittest.TestCase):
         self.root = Path(tmp.name)
         for name in ("reference", "chapters", "records"):
             (self.root/name).mkdir()
-        blocks = (Path(__file__).with_name("PROJECT.md").read_text()).split("```")
+        blocks = (Path(__file__).resolve().parents[1].joinpath("PROJECT.md").read_text()).split("```")
         for path, pos in zip(("project.json","chapters/001.md","records/001.json"), (3,5,7)):
             (self.root/path).write_text(blocks[pos].split("\n",1)[1], encoding="utf8")
         self.doc, self.prose = project.compile_project(self.root)

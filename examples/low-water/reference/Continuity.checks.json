@@ -1,0 +1,71 @@
+{
+  "events": {
+    "returning": {
+      "pov": "mara",
+      "set": {
+        "mara.ship": "seen"
+      },
+      "record": {
+        "state.mara": "has told nobody"
+      },
+      "text": [
+        "The Kestrel was afloat"
+      ]
+    },
+    "register": {
+      "pov": "sol",
+      "set": {
+        "sol.ship": "lost"
+      },
+      "record": {
+        "state.sol": "believes the Kestrel sank"
+      },
+      "text": [
+        "He signed the entry"
+      ]
+    },
+    "stroke": {
+      "expect": {
+        "sol.ship": "lost"
+      },
+      "set": {
+        "sol.ship": "uncertain"
+      },
+      "text": [
+        "The harbour bell sounded once"
+      ]
+    },
+    "severed": {
+      "set": {
+        "rope": "floor"
+      },
+      "text": [
+        "Both ends of the rope lay on the floor"
+      ]
+    },
+    "conceal": {
+      "expect": {
+        "rope": "floor"
+      },
+      "set": {
+        "rope": "sol"
+      },
+      "record": {
+        "facts.bell": "Sol has both ends"
+      },
+      "text": [
+        "He wrapped both pieces in his coat"
+      ]
+    }
+  },
+  "watch": {
+    "state.sol": [
+      "register",
+      "stroke"
+    ]
+  },
+  "final": {
+    "sol.ship": "uncertain",
+    "rope": "sol"
+  }
+}

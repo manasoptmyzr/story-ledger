@@ -1,0 +1,25 @@
+{
+  "title": "Low Water",
+  "premise": "Two siblings keep the last light on a coast where every returning ship must ring the harbour bell.",
+  "style": "Close third person. Measure time by tides. Let sounds reach the characters before their sources become visible.",
+  "cast": {
+    "mara": "Keeper of the upper light. Recognizes ships by repairs to their rigging.",
+    "sol": "Her brother. Keeps the harbour register and trusts its entries more than his eyes."
+  },
+  "ideas": [
+    "A diver might recognize the knot."
+  ],
+  "leads": [
+    "mara",
+    "sol"
+  ],
+  "related": {
+    "returning": [
+      "ship",
+      "splice",
+      "rigging",
+      "rope",
+      "blue"
+    ]
+  }
+}

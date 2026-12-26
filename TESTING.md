@@ -2,7 +2,9 @@
 
 A continuity test records a claim that should survive revision. For example, Sol should hear the bell while he still believes the ship was lost. If a rewrite gives him certainty first, the expected belief no longer matches.
 
-Run the bundled [Low Water checks](examples/low-water.checks.json) from the repository root.
+For a project with prose, try `python3 project.py verify examples/low-water`. This checks three scenes against the actual manuscript. A [short exercise](START.md#catch-a-continuity-error) shows how to catch a broken fact.
+
+For the ledger alone, run the bundled [Low Water checks](examples/low-water.checks.json) from the repository root.
 
 ```sh
 python3 storytest.py examples/low-water.json examples/low-water.checks.json --json

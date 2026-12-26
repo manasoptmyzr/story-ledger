@@ -2,9 +2,12 @@
 
 Keep the public kit and the author's folder separate. Python 3.9+ reads plain files locally. Bring your own agent or work by hand. No model, API key, database or installed dependency is required.
 
+[New project? Start here](START.md) · [Complete sample project](examples/low-water/)
+
 From the kit folder, replace BOOK with the path to the author's folder.
 
 ```sh
+python3 project.py status BOOK
 python3 project.py build BOOK
 python3 project.py plan BOOK
 python3 project.py packet BOOK
@@ -19,7 +22,9 @@ Start with build. Read build/Next.md and the last scene. At outline time read bu
 
 **Retrieval.** Search returns all whole-word or exact phrase hits. Retrieve ranks scenes using explicit event links, phrases and word overlap. It returns one excerpt per scene, plus separately labelled editorial notes for linked events. A linked scene may only supply its opening. Read the full scene before relying on a quotation. The cutoff limits source chapters. Editorial notes can contain later author knowledge. Use prose alone for a blind reading. No automatic synonym inference is promised. Try alternate terms and record useful connections under related. Avoid linking every possible noun.
 
-**Files.** Start with project.json and one matching pair in chapters/001.md and records/001.json. These are example contents in that order.
+## One chapter by hand
+
+Start with project.json and one matching pair in chapters/001.md and records/001.json. These are example contents in that order.
 
 ```json
 {

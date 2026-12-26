@@ -9,7 +9,7 @@ import recall
 
 class RecallTest(unittest.TestCase):
     def setUp(self):
-        self.doc = json.loads(Path(__file__).with_name('examples').joinpath('low-water.json').read_text())
+        self.doc = json.loads(Path(__file__).resolve().parents[1].joinpath('examples').joinpath('low-water.json').read_text())
         self.cards = self.doc['extensions']['x-recall']
 
     def view(self, through, **kw):

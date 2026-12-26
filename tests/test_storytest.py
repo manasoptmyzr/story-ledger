@@ -5,7 +5,7 @@ import storytest as st
 
 class Continuity(unittest.TestCase):
     def setUp(self):
-        root = Path(__file__).parent / "examples"
+        root = Path(__file__).resolve().parents[1] / "examples"
         self.doc = st.load(root / "low-water.json")
         self.rules = st.load(root / "low-water.checks.json")
         self.prose = ["a blue splice\n\n* * *\n\nsigned report", "the rope was cut"]

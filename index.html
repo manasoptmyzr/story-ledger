@@ -1,14 +1,14 @@
 <!doctype html>
 <html lang="en">
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Story Ledger · Adaptation desk</title>
+<title>Story Ledger · Story and adaptation reader</title>
 <style>
 *{box-sizing:border-box}body{background:#f3f1e9;color:#162f33;margin:auto;padding:24px 5vw 60px;max-width:1240px;font:16px/1.55 system-ui}h1,h2,h3,p{margin:0}h1,h2,h3{font:normal 36px/1.08 Georgia;letter-spacing:-.03em}h1{font-size:clamp(42px,6vw,82px);max-width:14em;margin:46px 0 20px}h2{font-size:32px}h3{font-size:24px}header,nav,.row,footer{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}header{border-bottom:1px solid #abb8b5;padding-bottom:18px}nav{gap:18px}a{color:#185f62;text-underline-offset:4px}small,.label{font:600 12px/1.5 system-ui;color:#985231;letter-spacing:.1em;text-transform:uppercase}button,select{font:inherit;cursor:pointer;padding:9px 14px;border:1px solid #9aafac;background:transparent;color:inherit;border-radius:5px;max-width:100%}button:hover,select:hover{border-color:#165553}.intro{max-width:690px;font-size:18px;margin-bottom:32px}.board{border:1px solid #b5bfb7;background:#fffef8;border-radius:9px;overflow:hidden}.bar{padding:24px}.tabs{display:flex;flex-wrap:wrap;padding:0 24px;gap:4px;border-bottom:1px solid #bccac6}.tabs button{border:none;border-radius:5px 5px 0 0}.tabs button[aria-pressed=true],.solid{background:#153e43;color:white}.cols{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)}article,aside{padding:26px;overflow-wrap:anywhere}aside{background:#e7efeb}article p,aside p{margin:10px 0}ul{padding-left:19px;margin:10px 0 24px}li{margin:7px 0}.shot{display:grid;grid-template-columns:100px 1fr;gap:12px;padding:15px 0;border-top:1px solid #cad5d1}.note{font-size:14px;color:#476164}.links{display:flex;flex-wrap:wrap;gap:15px;margin:15px 0}aside h3{margin-bottom:20px}details{margin:18px 0}summary{cursor:pointer;font-weight:600}footer{margin-top:32px}#err{color:#943817}#title{overflow-wrap:anywhere}.brand{font:24px Georgia}#foot{padding:16px 24px;border-top:1px solid #b5bfb7}
 @media(max-width:740px){.cols{grid-template-columns:1fr}.shot{grid-template-columns:1fr;gap:6px}.tabs,.bar,article,aside{padding:16px}.tabs{padding-bottom:0}.tabs button{padding:9px}nav{font-size:14px}}
 </style>
-<header><span class="brand">Story Ledger &nbsp; <small>0.2</small></span><nav><a href="GUIDE.md">Writer’s guide</a><a href="SPEC.md">Format</a><a href="SERIES.md">Production</a><a href="template.json" download>Template ↓</a></nav></header>
+<header><span class="brand">Story Ledger &nbsp; <small>0.2</small></span><nav><a href="GUIDE.md">Writer’s guide</a><a href="SPEC.md">Format</a><a href="SERIES.md">Production</a><a href="START.md">Start a story</a></nav></header>
 <h1>One story.<br>Who knows what?</h1>
-<p class="intro">Follow a missing ship across a novel, a comic, two video episodes and standalone shorts. Switch formats to see how the same discovery reaches each audience at a different moment.</p>
+<p class="intro">Mara sees the ship afloat. Her brother signs a report declaring it lost. Switch chapters or formats to see who knows what. Use Open ledger to view your own build/story.json.</p>
 <div class="board">
 <div class="row bar"><div><small id="label">Worked example</small><h2 id="title"></h2></div><nav><button id="reset">Low Water</button><button id="pick">Open ledger…</button><input hidden type="file" accept=".json" id="file"></nav></div>
 <p id="err" role="alert"></p><div class="tabs" id="tabs"></div>
@@ -609,7 +609,7 @@ function openDoc(d){
 }
 function draw(){
  const a=$('work'),b=$('aud'),i=$('release').selectedIndex,c=items[i];a.replaceChildren();b.replaceChildren();
- if(!c){add(a,'p','No entries yet.');copy=doc.title;return}
+ if(!c){add(a,'p','No chapters yet. This viewer opens saved stories.');add(b,'h3','Start writing');add(b,'p','Give your writing agent the kit folder and ask it to read AGENTS.md, or follow the first chapter walkthrough.');add(b,'a','First chapter walkthrough').href='START.md';copy=doc.title;return}
  let known=new Set(),before=[],fresh=[],list=[],label='';
  const reveal=id=>{if(!known.has(id)){fresh.push(id);known.add(id)}};
  if(profile===null){

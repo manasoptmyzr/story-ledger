@@ -1,6 +1,16 @@
 # Working with Story Ledger
 
-Use this as a handoff when an author asks you to continue or audit a story. In the examples below, substitute the author’s ledger, checks file and manuscript folder. The bundled example is fictional and has no manuscript folder.
+Use this as a handoff when an author asks you to continue or audit a story. In the examples below, substitute the author’s ledger, checks file and manuscript folder. The runnable example is examples/low-water. Its prose and records are fictional. Never copy sample decisions into a new story.
+
+## First session
+
+- Locate the author’s working folder. Keep it outside the kit and outside public repositories. Never publish private sources or generated notes. Follow the author’s request about whether to plan, draft or revise.
+- **Existing project** · If project.json exists, run `python3 project.py status PATH` and build. Resume unfinished drafts. Never initialize over existing work.
+- **New idea** · Use `python3 project.py init PATH "Title"` in a fresh private location. Read the generated AGENTS.md. Fill in only what the author has decided. Ask about the intended reader and what should remain open if these are unclear. Suggest a flexible stretch of chapters. Keep unapproved possibilities out of the records.
+- **Existing manuscript** · Preserve the originals. Use a new folder as above and copy the prose in reading order. Reconcile the first chapter and its record before scaling up. Keep characters’ mistaken accounts separate from events and later corrections. Cite source scenes for ambiguities. Add a few high-value checks and verify. Flag import gaps explicitly.
+- **Single ledger JSON** · Use ledger.py check and brief directly. A project folder is optional. Do not recreate missing prose from summaries.
+
+For a project, follow [START.md](START.md) and [PROJECT.md](PROJECT.md). Show the author the reading copy, what remains uncertain and the next useful creative choice. Report actual coverage and any failures. A generated file may predate a failed build.
 
 ## Enter a story
 

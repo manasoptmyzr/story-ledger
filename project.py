@@ -34,6 +34,8 @@ def scenes(text):
 
 
 def compile_project(root):
+    require((root/"project.json").is_file(),
+            f"No project.json in {root}. Try project.py build examples/low-water or project.py init ../my-story")
     config = load(root/"project.json")
     ref = root/"reference"
     guide = read(ref/"Bible.md") if (ref/"Bible.md").exists() else ""
@@ -60,7 +62,8 @@ def compile_project(root):
             doc["extensions"][key] = load(path)
     sources = sorted(p for p in (root/"chapters").glob("*.md") if p.stem.isdigit())
     records = sorted(p for p in (root/"records").glob("*.json") if p.stem.isdigit())
-    require(sources and len(sources) == len(records), "Pair each numbered chapter with one record")
+    unmatched = {p.stem for p in sources} ^ {p.stem for p in records}
+    require(not unmatched, "Pair chapters/NNN.md with records/NNN.json without gaps. Check " + ", ".join(sorted(unmatched)))
     prose = []
     for i, (source, record) in enumerate(zip(sources, records), 1):
         require(source.stem == record.stem == f"{i:03}", "Number chapter pairs from 001 without gaps")
@@ -89,6 +92,8 @@ def compile_project(root):
 
 def packet(root, doc, prose):
     config = load(root/"project.json")
+    if not prose:
+        return ledger.brief(doc, [], None, 3) + "\n\nNo accepted chapters. Start with drafts/001.md and its record."
     last = doc["chapters"][-1]
     cast = list(dict.fromkeys(config.get("leads", []) + list(last["state"])))
     ref = root/"reference"
@@ -128,6 +133,9 @@ def build(root, doc, prose):
     if "x-intent" in doc["extensions"]:
         files["Direction.md"] = intent.review(doc, doc["chapters"])
     out.mkdir(exist_ok=True)
+    for name in ("Effects.md", "Direction.md"):
+        if name not in files and (out/name).exists():
+            print(f"Older {out/name} is outside this build. No matching source is configured.")
     for name, content in files.items():
         (out/name).write_text(content+"\n", encoding="utf8")
     return out
@@ -204,11 +212,86 @@ def bundle(root):
     return target
 
 
+def draft(root, number, title=None):
+    """Prepare a pair outside the accepted manuscript. Never replace either file."""
+    folder = root/"drafts"
+    folder.mkdir(exist_ok=True)
+    stem = f"{number:03}"
+    text, record = folder/(stem+".md"), folder/(stem+".json")
+    require(not text.exists() and not record.exists(), f"Resume the existing draft in {folder} · {stem}")
+    row = dict(chapter_id=f"chapter_{number}", time="", summary="",
+               scenes=["external | setting | what changes"], events=[{}],
+               state={}, facts={}, focus=[], review="")
+    with text.open("x", encoding="utf8") as f:
+        f.write("## " + (title or f"Chapter {number}") + "\n\n")
+    with record.open("x", encoding="utf8") as f:
+        f.write(json.dumps(row, ensure_ascii=False, indent=2)+"\n")
+    return text, record
+
+
+def initialize(root, title):
+    require(not root.exists(), f"{root} already exists. Choose a new folder or run status on an existing project.")
+    root.mkdir(parents=True)
+    for name in ("chapters", "records", "reference"):
+        (root/name).mkdir()
+    config = dict(title=title or root.name, premise="Undecided", style="Undecided", cast={})
+    (root/"project.json").write_text(json.dumps(config, ensure_ascii=False, indent=2)+"\n", encoding="utf8")
+    (root/"AGENTS.md").write_text(read(Path(__file__).with_name("docs")/"new-project.md"), encoding="utf8")
+    (root/".gitignore").write_text("/build/\n", encoding="utf8")
+    draft(root, 1)
+
+
+def status(root, doc, prose):
+    n = len(prose)
+    print(f"{doc['title']} · {n} chapters · {sum(len(c['scenes']) for c in doc['chapters'])} scenes")
+    stem = f"{n+1:03}"
+    started = any((root/"drafts"/(stem+suffix)).exists() for suffix in (".md",".json"))
+    print(f"Resume drafts/{stem}" if started else f"Ready for chapter {n+1}. Run project.py draft with this folder.")
+    if not n:
+        print("Set the premise and style in project.json. See AGENTS.md for the first chapter.")
+    if doc["premise"] == "Undecided" or doc["style"] == "Undecided":
+        print("Story setup still open · premise or style undecided.")
+    if not (root/"reference/Continuity.checks.json").is_file():
+        print("No prose checks configured. See TESTING.md to add them.")
+    data = doc["extensions"].get("x-intent")
+    if data:
+        missing = intent.due(data, doc["chapters"])
+        print("Review due for " + ", ".join(missing) if missing else
+              f"Next direction review after chapter {(n//data['interval']+1)*data['interval']}.")
+    plans = doc["extensions"].get("x-reader-effect", {}).get("stretches", [])
+    if plans:
+        active = [p for p in plans if "span" in p]
+        if not active:
+            print("No open stretch. Consider the next reader impression before drafting.")
+        for plan in active:
+            start = next((i for i,c in enumerate(doc["chapters"],1) if c["id"] == plan.get("after")),0)
+            end = start + plan["span"]
+            print(f"Proposed stretch {start+1}–{end}." +
+                  (" Review or extend it when ready." if n >= end else ""))
+
+
 def main():
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("command", choices=["verify", "build", "packet", "scene", "plan", "search", "bundle", "retrieve"])
-    parser.add_argument("root", type=Path)
-    parser.add_argument("address", nargs="?")
+    parser = argparse.ArgumentParser(description=__doc__, epilog="""Try an example
+  python3 project.py build examples/low-water
+
+Start a story in a new folder
+  python3 project.py init ../my-story "My Story"
+  python3 project.py status ../my-story
+
+Continue an existing project
+  build      Check sources and create the reading copy and writer handoff
+  draft      Start the next draft without changing accepted chapters
+  packet     Print the current writing brief
+  plan       Show reader expectations and changes over time
+  search     Find a word or phrase in the manuscript
+  retrieve   Find passages using words and event links
+  scene      Print a scene by number, e.g. 1.2
+  verify     Run strict prose checks
+  bundle     Package accepted sources for a private handoff""",
+        formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("command", choices=["init", "status", "draft", "verify", "build", "packet", "scene", "plan", "search", "bundle", "retrieve"])
+    parser.add_argument("root", type=Path, help="Path to the story folder")
+    parser.add_argument("address", nargs="?", help="Title, search phrase or scene number")
     parser.add_argument("--through", type=int)
     parser.add_argument("--limit", type=int, default=5)
     args = parser.parse_args()
@@ -216,7 +299,17 @@ def main():
         parser.error("--through is only for retrieve")
     try:
         root = args.root
+        if args.command == "init":
+            initialize(root, args.address)
+            print(f"Created {root}. Start with {root/'AGENTS.md'} and {root/'drafts/001.md'}.")
+            return
         doc, prose = compile_project(root)
+        if args.command == "status":
+            status(root, doc, prose)
+            return
+        if args.command == "draft":
+            print(*draft(root, len(prose)+1, args.address), sep="\n")
+            return
         if args.command == "retrieve":
             print("\n\n".join(retrieve(doc, prose, args.address, args.through, args.limit)) or "No manuscript matches")
             return
@@ -232,12 +325,25 @@ def main():
             print(packet(root, doc, prose))
             return
         if args.command == "plan":
+            if "x-reader-effect" not in doc["extensions"]:
+                print("No stretch planned yet. See EFFECT.md and examples/low-water/reference/Effects.json.")
+                return
             print(effect.report(doc))
             return
         checks = root/"reference/Continuity.checks.json"
-        if checks.exists() or args.command == "verify":
+        if args.command == "verify":
+            require(checks.exists(), "No reference/Continuity.checks.json. Use build for structure or see TESTING.md.")
+        if args.command == "bundle":
+            require(prose, "No accepted chapters to bundle. Keep your drafts in the working folder.")
+        if checks.exists():
             report = run(doc, load(checks), prose, strict=True)
-            print(json.dumps(report, indent=2))
+            if args.command == "verify":
+                print(json.dumps(report, indent=2))
+            else:
+                print("{chapters} chapters · {prose_scenes} scenes checked · {assertions} checks".format(**report)
+                      + f" · {len(report['failures'])} failures")
+                for issue in report["failures"]:
+                    print("FAIL", issue)
             require(not report["failures"], "Review failed checks")
         else:
             print("Structural checks only. No continuity suite supplied.")
@@ -247,8 +353,14 @@ def main():
         if args.command == "bundle":
             print(bundle(root))
         if args.command == "build":
-            print(build(root, doc, prose))
-    except (ValueError, KeyError, TypeError, OSError, AttributeError) as exc:
+            out = build(root, doc, prose)
+            print(f"Writing brief · {out/'Next.md'}")
+            if prose:
+                print(f"Reading copy · {out/'Read.html'}")
+            status(root, doc, prose)
+    except KeyError as exc:
+        parser.error(f"Missing field {exc} in project data. Compare with examples/low-water.")
+    except (ValueError, TypeError, OSError, AttributeError) as exc:
         parser.error(str(exc))
 
 

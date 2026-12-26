@@ -12,7 +12,7 @@ import ledger
 
 class Direction(unittest.TestCase):
     def setUp(self):
-        self.root = Path(__file__).parent
+        self.root = Path(__file__).resolve().parents[1]
         self.doc = json.loads((self.root/'examples/low-water.json').read_text())
         self.data = self.doc['extensions']['x-intent']
         self.ch = self.doc['chapters']

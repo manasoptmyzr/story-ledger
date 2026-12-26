@@ -1,0 +1,25 @@
+{
+  "mara": {
+    "name": "Mara",
+    "identity_lock": "Adult lighthouse keeper, dark curls cropped at the jaw, narrow scar in left eyebrow.",
+    "default_wardrobe": "Ochre oilskin and black gloves.",
+    "voice": {
+      "description": "Quiet, clipped vowels."
+    },
+    "assets": [],
+    "mannerisms": "Squints before speaking."
+  },
+  "sol": {
+    "name": "Sol",
+    "identity_lock": "Adult registrar, shaved head, round wire spectacles, dark beard.",
+    "default_wardrobe": "Blue wool coat with a patched right elbow.",
+    "voice": {
+      "description": "Soft baritone, counts under his breath."
+    },
+    "assets": [],
+    "mannerisms": "Uses two fingers to adjust his spectacles.",
+    "looks": {
+      "wet": "Same blue coat, rain darkening the patched right elbow."
+    }
+  }
+}

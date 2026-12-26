@@ -8,3 +8,6 @@ drafts/
 private/
 *.private.md
 *.ledger.json
+
+# Local reading copies and private handoffs
+build/

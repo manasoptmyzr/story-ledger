@@ -8,7 +8,7 @@ import ledger
 
 class Effect(unittest.TestCase):
     def setUp(self):
-        self.doc = json.loads(Path(__file__).with_name("examples").joinpath("low-water.json").read_text())
+        self.doc = json.loads(Path(__file__).resolve().parents[1].joinpath("examples").joinpath("low-water.json").read_text())
         self.data = self.doc["extensions"]["x-reader-effect"]
 
     def test_optional(self):

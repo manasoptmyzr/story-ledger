@@ -1,0 +1,25 @@
+{
+  "time": "The same evening, low water",
+  "summary": "Sol hears one stroke and finds both ends of the rope on the floor.",
+  "state": {
+    "sol": "Heard the bell and suspects the register is wrong. Has no proof the ship survived."
+  },
+  "facts": {
+    "bell": "The bell sounded once despite the cut. Sol has both ends of the rope. Cause unknown."
+  },
+  "focus": [
+    "bell"
+  ],
+  "chapter_id": "signal",
+  "review": "Sol hears the bell. He still has no sighting.",
+  "scenes": [
+    "sol | Bell tower | Sol wraps both pieces of rope in his coat."
+  ],
+  "events": [
+    {
+      "stroke": "Sol hears one stroke of the harbour bell.",
+      "severed": "The rope lies in two pieces beneath the bell.",
+      "conceal": "Sol hides the rope in his coat."
+    }
+  ]
+}

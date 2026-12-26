@@ -1,0 +1,31 @@
+{
+  "time": "Evening, ebb tide",
+  "summary": "Mara sees the Kestrel offshore. Downstairs Sol signs the loss register.",
+  "state": {
+    "mara": "Certain she saw the Kestrel. Has told nobody.",
+    "sol": "Believes the Kestrel sank. Has signed the report."
+  },
+  "facts": {
+    "ship": "The Kestrel is afloat beyond the reef.",
+    "bell": "The harbour bell rope was cut before dusk. Who cut it is unknown."
+  },
+  "focus": [
+    "ship",
+    "bell"
+  ],
+  "chapter_id": "arrival",
+  "review": "Sol has no line of sight to the reef.",
+  "scenes": [
+    "mara | Lantern room | Through a break in the fog Mara recognizes a blue splice.",
+    "sol | Office | Sol copies the wreck report into the register."
+  ],
+  "events": [
+    {
+      "watch": "Mara watches the water from the lantern room.",
+      "returning": "Mara recognizes the Kestrel afloat beyond the reef."
+    },
+    {
+      "register": "Sol records the Kestrel as lost."
+    }
+  ]
+}

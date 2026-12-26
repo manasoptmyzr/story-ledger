@@ -4,7 +4,7 @@ An open, portable format for story continuity across prose, comics, video and sh
 
 **Open [index.html](index.html) in a browser** to explore *Low Water*. In the comic Mara recognizes the ship in issue one. The video waits until episode two. The two vertical shorts show the mystery without giving away the ship. Select a release to see which events a returning audience knows. Save the handoff as text. Local files stay in the tab.
 
-[Format](SPEC.md) · [Writing guide](GUIDE.md) · [Production](SERIES.md) · [Upgrade](MIGRATION.md) · [Schema](schema.json) · [Contribute](CONTRIBUTING.md)
+[Scene recall](RECALL.md) · [Format](SPEC.md) · [Writing guide](GUIDE.md) · [Production](SERIES.md) · [Upgrade](MIGRATION.md) · [Schema](schema.json) · [Contribute](CONTRIBUTING.md)
 
 ## Start a project
 
@@ -16,6 +16,7 @@ Run these commands from this folder with Python 3.9+ and the standard library. T
 python3 ledger.py check examples/low-water.series.json
 python3 ledger.py brief examples/low-water.series.json --through 1 --cast sol
 python3 ledger.py find examples/low-water.series.json bell
+python3 ledger.py recall examples/low-water.json evidence --through 1
 python3 ledger.py audience examples/low-water.series.json episode_1
 python3 series.py examples/low-water.series.json drafts
 ```

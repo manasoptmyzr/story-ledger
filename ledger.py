@@ -86,6 +86,9 @@ def check(doc):
                 raise ValueError(f"{name}: unknown {group} {sorted(missing)}")
 
 
+    if 'x-recall' in doc.get('extensions', {}):
+        import recall
+        recall.validate(doc['extensions']['x-recall'], doc['events'], facts)
     from continuity import plan
     return plan(doc)
 
@@ -117,7 +120,7 @@ def brief(doc, chapters, cast, recent):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("command", choices=["check", "brief", "find", "audience"])
+    parser.add_argument("command", choices=["check", "brief", "find", "audience", "recall"])
     parser.add_argument("ledger", type=Path)
     parser.add_argument("phrase", nargs="?")
     parser.add_argument("--through", type=int, help="Number of chapters to include")
@@ -143,7 +146,20 @@ def main():
         if args.through is not None and not 0 <= args.through <= len(doc["chapters"]):
             raise ValueError("Chapter count outside ledger")
         chapters = doc["chapters"][:args.through]
-        if args.command == "brief":
+        if args.command == "recall":
+            import recall
+            where = recall.locations(chapters)
+            _, facts = replay(chapters)
+            cards = doc.get('extensions', {}).get('x-recall', {})
+            if args.phrase in where:
+                print(where[args.phrase], args.phrase, doc['events'][args.phrase])
+                return
+            keys = [args.phrase] if args.phrase else (chapters[-1]['focus'] if chapters else [])
+            text = recall.render(cards, where, facts, keys, explicit=bool(args.phrase))
+            if not text and args.phrase in facts:
+                text = facts[args.phrase]
+            print(text or 'No linked notes through this chapter.')
+        elif args.command == "brief":
             if args.recent < 1:
                 raise ValueError("--recent must be positive")
             print(brief(doc, chapters, args.cast, args.recent))
